@@ -4,6 +4,13 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
+  optimizeDeps: {
+    exclude: [
+      "phone-input-validation",
+      "phone-input-validation/react",
+      "phone-input-validation/web-component",
+    ],
+  },
   resolve: {
     alias: [
       {

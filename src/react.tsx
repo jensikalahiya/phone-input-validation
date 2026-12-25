@@ -6,6 +6,10 @@ export {
   type CountryData,
 } from "./ValidatedPhoneInput";
 export {
+  usePhoneValidation,
+  type UsePhoneValidationResult,
+} from "./usePhoneValidation";
+export {
   CountryFlag,
   type CountryFlagProps,
 } from "./CountryFlag";
@@ -14,7 +18,11 @@ export {
   getPhoneNumberDetails,
   formatNationalAsYouType,
   clampPhoneDigits,
+  getCountryPhoneRegex,
+  validatePhoneWithRegex,
   type PhoneNumberDetails,
+  type PhoneRegexFormat,
+  type CountryRegexOptions,
 } from "./validation";
 export {
   getAllCountries,

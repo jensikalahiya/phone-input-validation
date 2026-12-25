@@ -36,24 +36,46 @@ export interface ValidatedPhoneInputProps {
   onlyCountries?: string[];
   /** Exclude these ISO country codes from the dropdown. */
   excludeCountries?: string[];
+  /** Show flag icon in the country selector button (default: true). */
+  showFlag?: boolean;
+  /** Show flag icons inside the country dropdown list (default: true). */
+  showDropdownFlags?: boolean;
+  /** Show dial code (e.g. "+91") in the selector button (default: true). */
+  showDialCode?: boolean;
+  /** Lock to the selected country and disable opening the country dropdown (default: false). */
+  disableDropdown?: boolean;
+  /** Apply built-in valid/invalid border styling classes (default: true). */
+  showValidationState?: boolean;
   /** Show search input inside the country dropdown (default: true). */
   enableSearch?: boolean;
   /** Placeholder for the country search input. */
   searchPlaceholder?: string;
+  /** Text shown when no countries match the search query. */
+  emptySearchText?: string;
   /** Placeholder for the phone input field. */
   placeholder?: string;
   /** Disable the component. */
   disabled?: boolean;
+  /** Make the phone input read-only. */
+  readOnly?: boolean;
+  /** Mark the phone input as required. */
+  required?: boolean;
+  /** Auto-focus the phone input on mount. */
+  autoFocus?: boolean;
   /** Format national number as the user types (default: true). */
   autoFormat?: boolean;
   /** Prevent typing beyond the country's maximum valid phone length (default: true). */
   enforceMaxLength?: boolean;
+  /** Restrict validation to mobile numbers (MOBILE / FIXED_LINE_OR_MOBILE) (default: true). */
+  mobileOnly?: boolean;
   /** Input name attribute. */
   name?: string;
   /** Input id attribute. */
   id?: string;
   /** Container class name. */
   className?: string;
+  /** Country selector button class name. */
+  buttonClassName?: string;
   /** Input element class name. */
   inputClassName?: string;
   /** Dropdown menu class name. */
@@ -103,15 +125,26 @@ export function ValidatedPhoneInput({
   preferredCountries,
   onlyCountries,
   excludeCountries,
+  showFlag = true,
+  showDropdownFlags = true,
+  showDialCode = true,
+  disableDropdown = false,
+  showValidationState = true,
   enableSearch = true,
   searchPlaceholder = "Search country or code...",
+  emptySearchText = "No countries found",
   placeholder = "Enter phone number",
   disabled = false,
+  readOnly = false,
+  required = false,
+  autoFocus = false,
   autoFormat = true,
   enforceMaxLength = true,
+  mobileOnly = true,
   name,
   id,
   className = "",
+  buttonClassName = "",
   inputClassName = "",
   dropdownClassName = "",
   inputProps,
@@ -150,10 +183,17 @@ export function ValidatedPhoneInput({
 
   const isControlled = value !== undefined;
   const activeValue = isControlled ? value : internalValue;
+  const isDropdownLocked = disabled || disableDropdown || countries.length <= 1;
 
   useEffect(() => {
     setSelectedCountry(findCountry(country));
   }, [country, countries]);
+
+  useEffect(() => {
+    if (isDropdownLocked && isOpen) {
+      setIsOpen(false);
+    }
+  }, [isDropdownLocked, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -209,7 +249,7 @@ export function ValidatedPhoneInput({
 
   const hasDigits = nationalDigits.length > 0;
   const isValid = hasDigits
-    ? isValidPhoneNumber(activeValue, selectedCountry.code)
+    ? isValidPhoneNumber(activeValue, selectedCountry.code, mobileOnly)
     : true;
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -217,7 +257,16 @@ export function ValidatedPhoneInput({
     let nextCountry = selectedCountry;
     let nextDigits = raw.replace(/\D/g, "");
 
-    if (raw.trim().startsWith("+")) {
+    if (
+      autoFormat &&
+      raw.length < displayValue.length &&
+      nextDigits === nationalDigits &&
+      nextDigits.length > 0
+    ) {
+      nextDigits = nextDigits.slice(0, -1);
+    }
+
+    if (!disableDropdown && raw.trim().startsWith("+")) {
       const parsed = parsePhoneNumberFromString(raw.trim());
       if (parsed?.country) {
         const matched = countries.find((c) => c.code === parsed.country);
@@ -241,7 +290,7 @@ export function ValidatedPhoneInput({
         )}`
       : "";
     const valid = combinedValue
-      ? isValidPhoneNumber(combinedValue, nextCountry.code)
+      ? isValidPhoneNumber(combinedValue, nextCountry.code, mobileOnly)
       : false;
 
     if (!isControlled) {
@@ -273,7 +322,7 @@ export function ValidatedPhoneInput({
         )}`
       : "";
     const valid = combinedValue
-      ? isValidPhoneNumber(combinedValue, option.code)
+      ? isValidPhoneNumber(combinedValue, option.code, mobileOnly)
       : false;
 
     if (!isControlled) {
@@ -282,11 +331,14 @@ export function ValidatedPhoneInput({
     onChange?.(combinedValue, toCountryData(option), valid, null, formatted);
   };
 
-  const stateClass = hasDigits
-    ? isValid
-      ? "rpiv-valid"
-      : "rpiv-invalid"
-    : "";
+  const stateClass =
+    showValidationState && hasDigits
+      ? isValid
+        ? "rpiv-valid"
+        : "rpiv-invalid"
+      : "";
+
+  const showSelectorButton = showFlag || showDialCode || !isDropdownLocked;
 
   return (
     <div
@@ -296,23 +348,37 @@ export function ValidatedPhoneInput({
       } ${className}`.trim()}
     >
       <div className="rpiv-control">
-        <button
-          type="button"
-          className="rpiv-country-btn"
-          disabled={disabled}
-          aria-haspopup="listbox"
-          aria-expanded={isOpen}
-          aria-label={`Selected country: ${selectedCountry.name} (+${selectedCountry.dialCode})`}
-          onClick={() => setIsOpen((prev) => !prev)}
-        >
-          <span className="rpiv-flag" aria-hidden="true">
-            <CountryFlag code={selectedCountry.code} />
-          </span>
-          <span className="rpiv-dial-code">+{selectedCountry.dialCode}</span>
-          <span className="rpiv-arrow" aria-hidden="true">
-            ▾
-          </span>
-        </button>
+        {showSelectorButton && (
+          <button
+            type="button"
+            className={`rpiv-country-btn ${
+              isDropdownLocked ? "rpiv-locked" : ""
+            } ${buttonClassName}`.trim()}
+            disabled={disabled || isDropdownLocked}
+            aria-haspopup={isDropdownLocked ? undefined : "listbox"}
+            aria-expanded={isDropdownLocked ? undefined : isOpen}
+            aria-label={`Selected country: ${selectedCountry.name} (+${selectedCountry.dialCode})`}
+            onClick={() => {
+              if (!isDropdownLocked) setIsOpen((prev) => !prev);
+            }}
+          >
+            {showFlag && (
+              <span className="rpiv-flag" aria-hidden="true">
+                <CountryFlag code={selectedCountry.code} />
+              </span>
+            )}
+            {showDialCode ? (
+              <span className="rpiv-dial-code">+{selectedCountry.dialCode}</span>
+            ) : !showFlag ? (
+              <span className="rpiv-dial-code">{selectedCountry.code}</span>
+            ) : null}
+            {!isDropdownLocked && (
+              <span className="rpiv-arrow" aria-hidden="true">
+                ▾
+              </span>
+            )}
+          </button>
+        )}
 
         <input
           {...inputProps}
@@ -322,6 +388,9 @@ export function ValidatedPhoneInput({
           inputMode="tel"
           autoComplete="tel-national"
           disabled={disabled}
+          readOnly={readOnly}
+          required={required}
+          autoFocus={autoFocus}
           placeholder={placeholder}
           value={displayValue}
           aria-invalid={hasDigits && !isValid}
@@ -332,7 +401,7 @@ export function ValidatedPhoneInput({
         />
       </div>
 
-      {isOpen && (
+      {isOpen && !isDropdownLocked && (
         <div
           className={`rpiv-dropdown ${dropdownClassName}`.trim()}
           role="listbox"
@@ -353,7 +422,7 @@ export function ValidatedPhoneInput({
 
           <ul className="rpiv-country-list">
             {filteredCountries.length === 0 ? (
-              <li className="rpiv-empty">No countries found</li>
+              <li className="rpiv-empty">{emptySearchText}</li>
             ) : (
               filteredCountries.map((option) => {
                 const isSelected = option.isoLower === selectedCountry.isoLower;
@@ -367,9 +436,11 @@ export function ValidatedPhoneInput({
                     }`.trim()}
                     onClick={() => handleSelectCountry(option)}
                   >
-                    <span className="rpiv-flag" aria-hidden="true">
-                      <CountryFlag code={option.code} />
-                    </span>
+                    {showDropdownFlags && (
+                      <span className="rpiv-flag" aria-hidden="true">
+                        <CountryFlag code={option.code} />
+                      </span>
+                    )}
                     <span className="rpiv-country-name">{option.name}</span>
                     <span className="rpiv-country-dial">+{option.dialCode}</span>
                   </li>

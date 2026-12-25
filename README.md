@@ -182,7 +182,7 @@ const details = getPhoneNumberDetails("442079460958");
 
 | Import Path | Contents |
 | --- | --- |
-| `phone-input-validation` | `isValidPhoneNumber`, `getPhoneNumberDetails`, `formatNationalAsYouType`, `getAllCountries`, `filterCountries`, `getCountryFlag`, `getCountryFlagSvg` |
+| `phone-input-validation` | `isValidPhoneNumber`, `getPhoneNumberDetails`, `getCountryPhoneRegex`, `validatePhoneWithRegex`, `formatNationalAsYouType`, `getAllCountries`, `filterCountries`, `getCountryFlag`, `getCountryFlagSvg` |
 | `phone-input-validation/react` | `ValidatedPhoneInput`, `CountryFlag`, plus all core helpers & types (`"use client"` included) |
 | `phone-input-validation/web-component` | Registers `<validated-phone-input>` (`ValidatedPhoneInputElement`, `registerValidatedPhoneInput`) |
 | `phone-input-validation/style.css` | Self-contained component stylesheet |
@@ -196,15 +196,39 @@ const details = getPhoneNumberDetails("442079460958");
 | `preferredCountries` | `string[]` | `undefined` | ISO codes pinned at the top of the dropdown. |
 | `onlyCountries` | `string[]` | `undefined` | Restrict dropdown to only these ISO codes. |
 | `excludeCountries` | `string[]` | `undefined` | Exclude these ISO codes from the dropdown. |
+| `showFlag` | `boolean` | `true` | Show flag icon in the country selector button. |
+| `showDropdownFlags` | `boolean` | `true` | Show flag icons inside the country dropdown list. |
+| `showDialCode` | `boolean` | `true` | Show dial code (e.g. `+91`) in the selector button. |
+| `disableDropdown` | `boolean` | `false` | Lock to `country` and disable opening the dropdown (single-country mode). |
+| `showValidationState` | `boolean` | `true` | Apply built-in green/red border classes (`rpiv-valid` / `rpiv-invalid`). |
 | `enableSearch` | `boolean` | `true` | Show search input inside the country dropdown. |
 | `autoFormat` | `boolean` | `true` | Format national number as the user types. |
-| `disabled` | `boolean` | `false` | Disable the input and country selector. |
+| `enforceMaxLength` | `boolean` | `true` | Prevent typing beyond the country's maximum valid length. |
+| `disabled` / `readOnly` / `required` | `boolean` | `false` | Standard HTML input states. |
 | `onChange` | `(value, country, isValid, event, formattedValue) => void` | `undefined` | Called on phone or country change. |
 
 ### Web Component `<validated-phone-input>` Attributes & Events
 
-- **Attributes:** `country`, `value`, `placeholder`, `disabled`, `enable-search` (`"false"` to disable), `preferred-countries` (comma-separated, e.g. `"in,us,gb"`), `only-countries`, `exclude-countries`.
+- **Attributes:** `country`, `value`, `placeholder`, `disabled`, `readonly`, `required`, `show-flag` (`"false"`), `show-dropdown-flags` (`"false"`), `show-dial-code` (`"false"`), `disable-dropdown`, `show-validation-state` (`"false"`), `auto-format` (`"false"`), `enforce-max-length` (`"false"`), `enable-search` (`"false"`), `preferred-countries` (comma-separated, e.g. `"in,us,gb"`), `only-countries`, `exclude-countries`.
 - **Event:** `phone-change` (`CustomEvent<PhoneChangeDetail>`) with `{ value, country, isValid, formattedValue, details }`.
+
+### React Hook: `usePhoneValidation(initialCountry?, initialValue?)`
+
+```tsx
+import { ValidatedPhoneInput, usePhoneValidation } from "phone-input-validation/react";
+
+export function QuickForm() {
+  const phone = usePhoneValidation("in");
+
+  return (
+    <div>
+      <ValidatedPhoneInput {...phone.inputProps} />
+      <p>Valid: {String(phone.isValid)} | E.164: {phone.details.e164}</p>
+      <button type="button" onClick={phone.reset}>Reset</button>
+    </div>
+  );
+}
+```
 
 ---
 

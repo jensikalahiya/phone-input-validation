@@ -6,6 +6,7 @@ import {
   CountryFlag,
   ValidatedPhoneInput,
   getAllCountries,
+  getCountryPhoneRegex,
   getPhoneNumberDetails,
   type CountryOption,
 } from "phone-input-validation/react";
@@ -49,19 +50,42 @@ function Demo() {
   const [phone, setPhone] = useState("12015550123");
   const [valid, setValid] = useState(true);
   const [search, setSearch] = useState("");
+  const [showFlag, setShowFlag] = useState(true);
+  const [showDialCode, setShowDialCode] = useState(true);
+  const [disableDropdown, setDisableDropdown] = useState(false);
+  const [showValidationState, setShowValidationState] = useState(true);
+  const [autoFormat, setAutoFormat] = useState(true);
+  const [enforceMaxLength, setEnforceMaxLength] = useState(true);
+  const [mobileOnly, setMobileOnly] = useState(true);
 
   const activeCountryItem = useMemo(
     () => allCountries.find((item) => item.isoLower === selectedCountry),
     [allCountries, selectedCountry]
   );
 
+  const countryUpper = selectedCountry.toUpperCase() as CountryCode;
+
   const details = useMemo(
+    () => getPhoneNumberDetails(phone, countryUpper, mobileOnly),
+    [phone, countryUpper, mobileOnly]
+  );
+
+  const nationalRegex = useMemo(
     () =>
-      getPhoneNumberDetails(
-        phone,
-        selectedCountry.toUpperCase() as CountryCode
-      ),
-    [phone, selectedCountry]
+      getCountryPhoneRegex(countryUpper, {
+        format: "national",
+        strictMobile: mobileOnly,
+      }),
+    [countryUpper, mobileOnly]
+  );
+
+  const e164Regex = useMemo(
+    () =>
+      getCountryPhoneRegex(countryUpper, {
+        format: "e164",
+        strictMobile: mobileOnly,
+      }),
+    [countryUpper, mobileOnly]
   );
 
   const quickPresets = useMemo(
@@ -115,6 +139,14 @@ function Demo() {
               id="phone-demo-input"
               country={selectedCountry}
               value={phone}
+              showFlag={showFlag}
+              showDropdownFlags={showFlag}
+              showDialCode={showDialCode}
+              disableDropdown={disableDropdown}
+              showValidationState={showValidationState}
+              autoFormat={autoFormat}
+              enforceMaxLength={enforceMaxLength}
+              mobileOnly={mobileOnly}
               placeholder={
                 activeCountryItem
                   ? activeCountryItem.exampleFormatted
@@ -146,6 +178,68 @@ function Demo() {
                 ? "Valid international number"
                 : "Invalid phone number"}
             </div>
+          </div>
+        </div>
+
+        <div className="options-bar">
+          <span className="label">Customize Options (live preview):</span>
+          <div className="options-list">
+            <label className="option-check">
+              <input
+                type="checkbox"
+                checked={showFlag}
+                onChange={(e) => setShowFlag(e.target.checked)}
+              />
+              Show Flag
+            </label>
+            <label className="option-check">
+              <input
+                type="checkbox"
+                checked={showDialCode}
+                onChange={(e) => setShowDialCode(e.target.checked)}
+              />
+              Show Dial Code
+            </label>
+            <label className="option-check">
+              <input
+                type="checkbox"
+                checked={disableDropdown}
+                onChange={(e) => setDisableDropdown(e.target.checked)}
+              />
+              Single-Country Lock (disableDropdown)
+            </label>
+            <label className="option-check">
+              <input
+                type="checkbox"
+                checked={showValidationState}
+                onChange={(e) => setShowValidationState(e.target.checked)}
+              />
+              Validation Border
+            </label>
+            <label className="option-check">
+              <input
+                type="checkbox"
+                checked={autoFormat}
+                onChange={(e) => setAutoFormat(e.target.checked)}
+              />
+              Auto-Format
+            </label>
+            <label className="option-check">
+              <input
+                type="checkbox"
+                checked={enforceMaxLength}
+                onChange={(e) => setEnforceMaxLength(e.target.checked)}
+              />
+              Enforce Max Length
+            </label>
+            <label className="option-check">
+              <input
+                type="checkbox"
+                checked={mobileOnly}
+                onChange={(e) => setMobileOnly(e.target.checked)}
+              />
+              Mobile Only
+            </label>
           </div>
         </div>
 
@@ -212,6 +306,14 @@ function Demo() {
             <div className="detail-item">
               <span>URI</span>
               <code>{details.uri || "-"}</code>
+            </div>
+            <div className="detail-item">
+              <span>National Regex</span>
+              <code>{nationalRegex?.source || "-"}</code>
+            </div>
+            <div className="detail-item">
+              <span>Strict E.164 Regex</span>
+              <code>{e164Regex?.source || "-"}</code>
             </div>
           </div>
         </div>

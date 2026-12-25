@@ -109,8 +109,33 @@ body {
   color: #475569;
 }
 
+.options-bar {
+  margin-top: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.options-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -0.25rem -0.5rem;
+}
+
+.option-check {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  color: #334155;
+  cursor: pointer;
+}
+
+.option-check input {
+  margin-right: 0.4rem;
+}
+
 .presets {
-  margin-top: 0.5rem;
+  margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid #e2e8f0;
 }

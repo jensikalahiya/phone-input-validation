@@ -3,7 +3,11 @@ export {
   getPhoneNumberDetails,
   formatNationalAsYouType,
   clampPhoneDigits,
+  getCountryPhoneRegex,
+  validatePhoneWithRegex,
   type PhoneNumberDetails,
+  type PhoneRegexFormat,
+  type CountryRegexOptions,
 } from "./validation";
 export {
   getAllCountries,

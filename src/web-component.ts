@@ -54,7 +54,17 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
       "value",
       "placeholder",
       "disabled",
+      "readonly",
+      "required",
       "enable-search",
+      "show-flag",
+      "show-dropdown-flags",
+      "show-dial-code",
+      "disable-dropdown",
+      "show-validation-state",
+      "auto-format",
+      "enforce-max-length",
+      "mobile-only",
       "preferred-countries",
       "only-countries",
       "exclude-countries",
@@ -64,6 +74,7 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
   private countries: CountryOption[] = [];
   private selectedCountry!: CountryOption;
   private currentValue = "";
+  private lastDisplayValue = "";
   private isOpen = false;
   private searchQuery = "";
   private initialized = false;
@@ -72,6 +83,7 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
   private countryBtnEl!: HTMLButtonElement;
   private flagWrapEl!: HTMLSpanElement;
   private dialEl!: HTMLSpanElement;
+  private arrowEl!: HTMLSpanElement;
   private inputEl!: HTMLInputElement;
   private dropdownEl: HTMLDivElement | null = null;
   private listEl: HTMLUListElement | null = null;
@@ -127,7 +139,19 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
 
   get isValid(): boolean {
     if (!this.currentValue) return false;
-    return isValidPhoneNumber(this.currentValue, this.selectedCountry?.code);
+    const mobileOnly = this.getAttribute("mobile-only") !== "false";
+    const valid = this.currentValue
+      ? isValidPhoneNumber(this.currentValue, this.selectedCountry?.code, mobileOnly)
+      : false;
+    return valid;
+  }
+
+  private get isDropdownLocked(): boolean {
+    return (
+      this.hasAttribute("disabled") ||
+      this.hasAttribute("disable-dropdown") ||
+      this.countries.length <= 1
+    );
   }
 
   private syncCountries(): void {
@@ -159,11 +183,18 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
       if (match) this.selectedCountry = match;
     }
     const disabled = this.hasAttribute("disabled");
-    this.countryBtnEl.disabled = disabled;
+    const locked = this.isDropdownLocked;
+    this.countryBtnEl.disabled = disabled || locked;
+    this.countryBtnEl.classList.toggle("rpiv-locked", locked);
     this.inputEl.disabled = disabled;
+    this.inputEl.readOnly = this.hasAttribute("readonly");
+    this.inputEl.required = this.hasAttribute("required");
     this.inputEl.placeholder =
       this.getAttribute("placeholder") || "Enter phone number";
     this.containerEl.classList.toggle("rpiv-disabled", disabled);
+    if (locked && this.isOpen) {
+      this.closeDropdown();
+    }
     this.renderCountryButton();
     this.renderInputState();
   }
@@ -179,8 +210,6 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
     this.countryBtnEl = document.createElement("button");
     this.countryBtnEl.type = "button";
     this.countryBtnEl.className = "rpiv-country-btn";
-    this.countryBtnEl.setAttribute("aria-haspopup", "listbox");
-    this.countryBtnEl.setAttribute("aria-expanded", "false");
 
     this.flagWrapEl = document.createElement("span");
     this.flagWrapEl.className = "rpiv-flag";
@@ -188,12 +217,13 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
     this.dialEl = document.createElement("span");
     this.dialEl.className = "rpiv-dial-code";
 
-    const arrowEl = document.createElement("span");
-    arrowEl.className = "rpiv-arrow";
-    arrowEl.textContent = "▾";
+    this.arrowEl = document.createElement("span");
+    this.arrowEl.className = "rpiv-arrow";
+    this.arrowEl.textContent = "▾";
 
-    this.countryBtnEl.append(this.flagWrapEl, this.dialEl, arrowEl);
+    this.countryBtnEl.append(this.flagWrapEl, this.dialEl, this.arrowEl);
     this.countryBtnEl.addEventListener("click", () => {
+      if (this.isDropdownLocked) return;
       if (this.isOpen) this.closeDropdown();
       else this.openDropdown();
     });
@@ -210,8 +240,35 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
   }
 
   private renderCountryButton(): void {
-    this.flagWrapEl.innerHTML = renderFlagMarkup(this.selectedCountry.code);
-    this.dialEl.textContent = `+${this.selectedCountry.dialCode}`;
+    const showFlag = this.getAttribute("show-flag") !== "false";
+    const showDialCode = this.getAttribute("show-dial-code") !== "false";
+    const locked = this.isDropdownLocked;
+
+    this.countryBtnEl.style.display =
+      showFlag || showDialCode || !locked ? "" : "none";
+
+    this.flagWrapEl.style.display = showFlag ? "" : "none";
+    this.flagWrapEl.innerHTML = showFlag
+      ? renderFlagMarkup(this.selectedCountry.code)
+      : "";
+
+    this.dialEl.style.display = showDialCode || !showFlag ? "" : "none";
+    this.dialEl.textContent = showDialCode
+      ? `+${this.selectedCountry.dialCode}`
+      : !showFlag
+      ? this.selectedCountry.code
+      : "";
+
+    this.arrowEl.style.display = locked ? "none" : "";
+
+    if (locked) {
+      this.countryBtnEl.removeAttribute("aria-haspopup");
+      this.countryBtnEl.removeAttribute("aria-expanded");
+    } else {
+      this.countryBtnEl.setAttribute("aria-haspopup", "listbox");
+      this.countryBtnEl.setAttribute("aria-expanded", String(this.isOpen));
+    }
+
     this.countryBtnEl.setAttribute(
       "aria-label",
       `Selected country: ${this.selectedCountry.name} (+${this.selectedCountry.dialCode})`
@@ -229,24 +286,50 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
 
   private renderInputState(): void {
     const national = this.extractNationalDigits();
-    this.inputEl.value = national
-      ? formatNationalAsYouType(national, this.selectedCountry.code)
+    const autoFormat = this.getAttribute("auto-format") !== "false";
+    const formatted = national
+      ? autoFormat
+        ? formatNationalAsYouType(national, this.selectedCountry.code)
+        : national
       : "";
-    const hasDigits = national.length > 0;
-    const valid = hasDigits
-      ? isValidPhoneNumber(this.currentValue, this.selectedCountry.code)
-      : true;
+    this.lastDisplayValue = formatted;
+    this.inputEl.value = formatted;
 
-    this.containerEl.classList.toggle("rpiv-valid", hasDigits && valid);
-    this.containerEl.classList.toggle("rpiv-invalid", hasDigits && !valid);
+    const hasDigits = national.length > 0;
+    const mobileOnly = this.getAttribute("mobile-only") !== "false";
+    const valid = hasDigits
+      ? isValidPhoneNumber(this.currentValue, this.selectedCountry.code, mobileOnly)
+      : true;
+    const showValidationState =
+      this.getAttribute("show-validation-state") !== "false";
+
+    this.containerEl.classList.toggle(
+      "rpiv-valid",
+      showValidationState && hasDigits && valid
+    );
+    this.containerEl.classList.toggle(
+      "rpiv-invalid",
+      showValidationState && hasDigits && !valid
+    );
     this.inputEl.setAttribute("aria-invalid", String(hasDigits && !valid));
   }
 
   private onInput(): void {
     const raw = this.inputEl.value;
+    const prevDigits = this.extractNationalDigits();
+    const autoFormat = this.getAttribute("auto-format") !== "false";
     let nextDigits = raw.replace(/\D/g, "");
 
-    if (raw.trim().startsWith("+")) {
+    if (
+      autoFormat &&
+      raw.length < this.lastDisplayValue.length &&
+      nextDigits === prevDigits &&
+      nextDigits.length > 0
+    ) {
+      nextDigits = nextDigits.slice(0, -1);
+    }
+
+    if (!this.hasAttribute("disable-dropdown") && raw.trim().startsWith("+")) {
       const parsed = parsePhoneNumberFromString(raw.trim());
       if (parsed?.country) {
         const matched = this.countries.find((c) => c.code === parsed.country);
@@ -276,8 +359,9 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
           this.selectedCountry.code
         )}`
       : "";
+    const mobileOnly = this.getAttribute("mobile-only") !== "false";
     const valid = this.currentValue
-      ? isValidPhoneNumber(this.currentValue, this.selectedCountry.code)
+      ? isValidPhoneNumber(this.currentValue, this.selectedCountry.code, mobileOnly)
       : false;
 
     const detail: PhoneChangeDetail = {
@@ -291,7 +375,8 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
       formattedValue,
       details: getPhoneNumberDetails(
         this.currentValue,
-        this.selectedCountry.code
+        this.selectedCountry.code,
+        mobileOnly
       ),
     };
 
@@ -305,7 +390,7 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
   }
 
   private openDropdown(): void {
-    if (this.isOpen || this.hasAttribute("disabled")) return;
+    if (this.isOpen || this.isDropdownLocked) return;
     this.isOpen = true;
     this.searchQuery = "";
     this.countryBtnEl.setAttribute("aria-expanded", "true");
@@ -342,7 +427,9 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
 
   private closeDropdown(): void {
     this.isOpen = false;
-    this.countryBtnEl.setAttribute("aria-expanded", "false");
+    if (!this.isDropdownLocked) {
+      this.countryBtnEl.setAttribute("aria-expanded", "false");
+    }
     this.dropdownEl?.remove();
     this.dropdownEl = null;
     this.listEl = null;
@@ -350,6 +437,8 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
 
   private renderCountryList(): void {
     if (!this.listEl) return;
+    const showDropdownFlags =
+      this.getAttribute("show-dropdown-flags") !== "false";
     const q = this.searchQuery.trim().toLowerCase();
     const filtered = q
       ? this.countries.filter(
@@ -377,9 +466,12 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
       li.setAttribute("aria-selected", String(isSelected));
       li.className = `rpiv-country-item${isSelected ? " rpiv-selected" : ""}`;
 
-      const flagSpan = document.createElement("span");
-      flagSpan.className = "rpiv-flag";
-      flagSpan.innerHTML = renderFlagMarkup(option.code);
+      if (showDropdownFlags) {
+        const flagSpan = document.createElement("span");
+        flagSpan.className = "rpiv-flag";
+        flagSpan.innerHTML = renderFlagMarkup(option.code);
+        li.appendChild(flagSpan);
+      }
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "rpiv-country-name";
@@ -389,7 +481,7 @@ export class ValidatedPhoneInputElement extends BaseHTMLElement {
       dialSpan.className = "rpiv-country-dial";
       dialSpan.textContent = `+${option.dialCode}`;
 
-      li.append(flagSpan, nameSpan, dialSpan);
+      li.append(nameSpan, dialSpan);
       li.addEventListener("click", () => {
         let national = this.extractNationalDigits();
         if (this.getAttribute("enforce-max-length") !== "false") {
