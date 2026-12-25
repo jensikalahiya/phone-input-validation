@@ -1,9 +1,9 @@
-# phone-input-validated
+# phone-input-validation
 
 A universal, zero-UI-dependency phone input & international validation package for **React, Next.js, Angular, Vue, Svelte, and Vanilla JS**, powered by [`libphonenumber-js`](https://www.npmjs.com/package/libphonenumber-js) and offline SVG flags (`country-flag-icons`).
 
-[![npm version](https://img.shields.io/npm/v/phone-input-validated.svg)](https://www.npmjs.com/package/phone-input-validated)
-[![license](https://img.shields.io/npm/l/phone-input-validated.svg)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/phone-input-validation.svg)](https://www.npmjs.com/package/phone-input-validation)
+[![license](https://img.shields.io/npm/l/phone-input-validation.svg)](./LICENSE)
 [![CI](https://github.com/jensikalahiya/phone-input-validation/actions/workflows/ci.yml/badge.svg)](https://github.com/jensikalahiya/phone-input-validation/actions/workflows/ci.yml)
 
 **[Live Country-Wise Demo](https://jensikalahiya.github.io/phone-input-validation/)**
@@ -13,9 +13,9 @@ A universal, zero-UI-dependency phone input & international validation package f
 ## Features
 
 - **Works everywhere:**
-  - `phone-input-validated` — framework-agnostic validation & country utilities (Node.js, Angular, Vue, Svelte, React, Next.js)
-  - `phone-input-validated/react` — `"use client"` React 18/19 & Next.js component (`<ValidatedPhoneInput />`)
-  - `phone-input-validated/web-component` — standard Custom Element (`<validated-phone-input>`) for Angular, Vue, Svelte, and plain HTML
+  - `phone-input-validation` — framework-agnostic validation & country utilities (Node.js, Angular, Vue, Svelte, React, Next.js)
+  - `phone-input-validation/react` — `"use client"` React 18/19 & Next.js component (`<ValidatedPhoneInput />`)
+  - `phone-input-validation/web-component` — standard Custom Element (`<validated-phone-input>`) for Angular, Vue, Svelte, and plain HTML
 - **Crisp offline SVG flags** — renders properly on Windows, macOS, Linux, iOS, and Android with **no CDN required**
 - **All 245 countries** with searchable dropdown, dial codes, and `AsYouType` national formatting
 - **Auto-detects pasted international numbers** (`+91 98765 43210` switches country automatically)
@@ -25,13 +25,13 @@ A universal, zero-UI-dependency phone input & international validation package f
 ## Installation
 
 ```bash
-npm install phone-input-validated
+npm install phone-input-validation
 ```
 
 Import the stylesheet once in your app:
 
 ```ts
-import "phone-input-validated/style.css";
+import "phone-input-validation/style.css";
 ```
 
 ---
@@ -44,8 +44,8 @@ import "phone-input-validated/style.css";
 "use client"; // Needed in Next.js App Router client components
 
 import { useState } from "react";
-import { ValidatedPhoneInput } from "phone-input-validated/react";
-import "phone-input-validated/style.css";
+import { ValidatedPhoneInput } from "phone-input-validation/react";
+import "phone-input-validation/style.css";
 
 export function ContactForm() {
   const [phone, setPhone] = useState("");
@@ -76,8 +76,8 @@ export function ContactForm() {
 
 ```ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
-import "phone-input-validated/web-component";
-// Also include "node_modules/phone-input-validated/style.css" in angular.json styles (or styles.css)
+import "phone-input-validation/web-component";
+// Also include "node_modules/phone-input-validation/style.css" in angular.json styles (or styles.css)
 
 @Component({
   selector: "app-phone-form",
@@ -110,8 +110,8 @@ export class PhoneFormComponent {
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
-import "phone-input-validated/web-component";
-import "phone-input-validated/style.css";
+import "phone-input-validation/web-component";
+import "phone-input-validation/style.css";
 
 const phone = ref("");
 const isValid = ref(false);
@@ -138,8 +138,8 @@ function onPhoneChange(event: CustomEvent) {
 <validated-phone-input country="gb" preferred-countries="gb,us,in"></validated-phone-input>
 
 <script type="module">
-  import "phone-input-validated/web-component";
-  import "phone-input-validated/style.css";
+  import "phone-input-validation/web-component";
+  import "phone-input-validation/style.css";
 
   const el = document.querySelector("validated-phone-input");
   el.addEventListener("phone-change", (e) => {
@@ -154,7 +154,7 @@ function onPhoneChange(event: CustomEvent) {
 import {
   isValidPhoneNumber,
   getPhoneNumberDetails,
-} from "phone-input-validated";
+} from "phone-input-validation";
 
 isValidPhoneNumber("12015550123"); // true
 isValidPhoneNumber("+919876543210"); // true
@@ -182,10 +182,10 @@ const details = getPhoneNumberDetails("442079460958");
 
 | Import Path | Contents |
 | --- | --- |
-| `phone-input-validated` | `isValidPhoneNumber`, `getPhoneNumberDetails`, `formatNationalAsYouType`, `getAllCountries`, `filterCountries`, `getCountryFlag`, `getCountryFlagSvg` |
-| `phone-input-validated/react` | `ValidatedPhoneInput`, `CountryFlag`, plus all core helpers & types (`"use client"` included) |
-| `phone-input-validated/web-component` | Registers `<validated-phone-input>` (`ValidatedPhoneInputElement`, `registerValidatedPhoneInput`) |
-| `phone-input-validated/style.css` | Self-contained component stylesheet |
+| `phone-input-validation` | `isValidPhoneNumber`, `getPhoneNumberDetails`, `formatNationalAsYouType`, `getAllCountries`, `filterCountries`, `getCountryFlag`, `getCountryFlagSvg` |
+| `phone-input-validation/react` | `ValidatedPhoneInput`, `CountryFlag`, plus all core helpers & types (`"use client"` included) |
+| `phone-input-validation/web-component` | Registers `<validated-phone-input>` (`ValidatedPhoneInputElement`, `registerValidatedPhoneInput`) |
+| `phone-input-validation/style.css` | Self-contained component stylesheet |
 
 ### React `<ValidatedPhoneInput />` Props
 

@@ -8,8 +8,8 @@ import {
   getAllCountries,
   getPhoneNumberDetails,
   type CountryOption,
-} from "phone-input-validated/react";
-import "phone-input-validated/style.css";
+} from "phone-input-validation/react";
+import "phone-input-validation/style.css";
 import "./demo.css";
 
 interface CountryDemoItem extends CountryOption {
@@ -92,7 +92,7 @@ function Demo() {
   return (
     <main className="page">
       <header className="hero">
-        <span className="badge">phone-input-validated</span>
+        <span className="badge">phone-input-validation</span>
         <h1>Universal Phone Input &amp; Country-Wise Validation</h1>
         <p>
           Works in React, Next.js, Angular, Vue, and Vanilla JS across{" "}

@@ -7,21 +7,21 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: "phone-input-validated/style.css",
+        find: "phone-input-validation/style.css",
         replacement: fileURLToPath(new URL("../style.css", import.meta.url)),
       },
       {
-        find: "phone-input-validated/react",
+        find: "phone-input-validation/react",
         replacement: fileURLToPath(new URL("../src/react.tsx", import.meta.url)),
       },
       {
-        find: "phone-input-validated/web-component",
+        find: "phone-input-validation/web-component",
         replacement: fileURLToPath(
           new URL("../src/web-component.ts", import.meta.url)
         ),
       },
       {
-        find: "phone-input-validated",
+        find: "phone-input-validation",
         replacement: fileURLToPath(new URL("../src/index.ts", import.meta.url)),
       },
     ],
