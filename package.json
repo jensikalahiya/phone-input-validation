@@ -1,6 +1,6 @@
 {
   "name": "phone-input-validation",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Framework-agnostic phone input & international validation for React, Next.js, Angular, Vue, Svelte, and Vanilla JS",
   "keywords": [
     "phone",
