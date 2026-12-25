@@ -26,7 +26,7 @@
   "bugs": {
     "url": "https://github.com/jensikalahiya/phone-input-validation/issues"
   },
-  "homepage": "https://github.com/jensikalahiya/phone-input-validation#readme",
+  "homepage": "https://jensikalahiya.github.io/phone-input-validation/",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

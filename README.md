@@ -6,6 +6,8 @@ A universal, zero-UI-dependency phone input & international validation package f
 [![license](https://img.shields.io/npm/l/phone-input-validated.svg)](./LICENSE)
 [![CI](https://github.com/jensikalahiya/phone-input-validation/actions/workflows/ci.yml/badge.svg)](https://github.com/jensikalahiya/phone-input-validation/actions/workflows/ci.yml)
 
+**[Live Country-Wise Demo](https://jensikalahiya.github.io/phone-input-validation/)**
+
 ---
 
 ## Features
