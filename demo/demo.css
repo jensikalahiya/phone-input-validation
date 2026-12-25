@@ -1,0 +1,277 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.page {
+  max-width: 58rem;
+  margin: 2.5rem auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.hero {
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hero h1 {
+  margin: 0.6rem 0 0.4rem;
+  font-size: 1.75rem;
+}
+
+.hero p {
+  margin: 0;
+  color: #475569;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 16px rgb(15 23 42 / 5%);
+}
+
+.input-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -0.75rem;
+}
+
+.input-col,
+.status-col {
+  width: 100%;
+  padding: 0 0.75rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .input-col {
+    width: 60%;
+  }
+  .status-col {
+    width: 40%;
+  }
+}
+
+.label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.45rem;
+}
+
+.format-hint {
+  font-weight: 500;
+  color: #64748b;
+  margin-left: 0.35rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.status-pill.valid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-pill.invalid {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-pill.neutral {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.presets {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.preset-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -0.25rem;
+}
+
+.preset-btn {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.25rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.45rem;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-flag {
+  margin-right: 0.35rem;
+}
+
+.preset-btn:hover {
+  background: #e2e8f0;
+}
+
+.preset-btn.active {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.preset-btn.clear {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+.details-box {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.details-box h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.details-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -0.35rem;
+}
+
+.detail-item {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  margin: 0.35rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .detail-item {
+    width: calc(50% - 0.7rem);
+  }
+}
+
+.detail-item span {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.explorer-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.explorer-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.muted {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.search-input {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  min-width: 16rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.table-wrap {
+  max-height: 24rem;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+}
+
+.country-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.country-table th,
+.country-table td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.country-table thead th {
+  position: sticky;
+  top: 0;
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 600;
+}
+
+.country-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.country-table tbody tr.row-active {
+  background: #eff6ff;
+}
+
+.try-btn {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #2563eb;
+  border-radius: 0.35rem;
+  background: #ffffff;
+  color: #2563eb;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.try-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+}

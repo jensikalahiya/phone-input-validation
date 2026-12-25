@@ -1,0 +1,205 @@
+.rpiv-container {
+  position: relative;
+  width: 100%;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.rpiv-container *,
+.rpiv-container *::before,
+.rpiv-container *::after {
+  box-sizing: border-box;
+}
+
+.rpiv-control {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rpiv-control:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);
+}
+
+.rpiv-container.rpiv-valid .rpiv-control {
+  border-color: #16a34a;
+}
+
+.rpiv-container.rpiv-valid .rpiv-control:focus-within {
+  box-shadow: 0 0 0 3px rgb(22 163 74 / 15%);
+}
+
+.rpiv-container.rpiv-invalid .rpiv-control {
+  border-color: #dc2626;
+}
+
+.rpiv-container.rpiv-invalid .rpiv-control:focus-within {
+  box-shadow: 0 0 0 3px rgb(220 38 38 / 15%);
+}
+
+.rpiv-container.rpiv-disabled .rpiv-control {
+  background: #f1f5f9;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.rpiv-country-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border: 0;
+  border-right: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rpiv-country-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.rpiv-country-btn:disabled {
+  cursor: not-allowed;
+}
+
+.rpiv-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.45rem;
+  flex-shrink: 0;
+}
+
+.rpiv-flag-svg {
+  width: 1.25rem;
+  height: 0.875rem;
+  display: block;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(15 23 42 / 10%);
+}
+
+.rpiv-flag-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 0.875rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #334155;
+  border-radius: 2px;
+}
+
+.rpiv-dial-code {
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.35rem;
+}
+
+.rpiv-arrow {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.rpiv-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: #0f172a;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.rpiv-input::placeholder {
+  color: #94a3b8;
+}
+
+.rpiv-dropdown {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: 22rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px rgb(15 23 42 / 12%);
+  overflow: hidden;
+}
+
+.rpiv-search-wrap {
+  padding: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.rpiv-search-input {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.rpiv-search-input:focus {
+  border-color: #2563eb;
+}
+
+.rpiv-country-list {
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  max-height: 15rem;
+  overflow-y: auto;
+}
+
+.rpiv-country-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.rpiv-country-item:hover {
+  background: #f1f5f9;
+}
+
+.rpiv-country-item.rpiv-selected {
+  background: #eff6ff;
+  font-weight: 600;
+}
+
+.rpiv-country-name {
+  flex: 1;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 0.5rem;
+}
+
+.rpiv-country-dial {
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.rpiv-empty {
+  padding: 0.75rem;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.875rem;
+}

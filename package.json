@@ -1,0 +1,91 @@
+{
+  "name": "phone-input-validated",
+  "version": "1.0.0",
+  "description": "Framework-agnostic phone input & international validation for React, Next.js, Angular, Vue, Svelte, and Vanilla JS",
+  "keywords": [
+    "phone",
+    "phone-input",
+    "phone-validation",
+    "libphonenumber",
+    "libphonenumber-js",
+    "react",
+    "nextjs",
+    "angular",
+    "vue",
+    "web-component",
+    "country-code",
+    "typescript",
+    "international"
+  ],
+  "license": "MIT",
+  "author": "Your Name <you@example.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jensikalahiya/phone-input-validation.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jensikalahiya/phone-input-validation/issues"
+  },
+  "homepage": "https://github.com/jensikalahiya/phone-input-validation#readme",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./web-component": {
+      "types": "./dist/web-component.d.ts",
+      "import": "./dist/web-component.js"
+    },
+    "./style.css": "./style.css"
+  },
+  "sideEffects": [
+    "./style.css",
+    "./dist/web-component.js"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "style.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite --config demo/vite.config.ts demo",
+    "demo": "vite --config demo/vite.config.ts demo",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "country-flag-icons": "^1.6.11",
+    "libphonenumber-js": "^1.11.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.0.0",
+    "vite": "^7.0.0"
+  }
+}
